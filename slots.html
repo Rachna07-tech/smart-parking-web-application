@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Available Slots</title>
+  <style>
+    body{text-align:center;font-family:Arial}
+    .slot{display:inline-block;width:100px;height:100px;margin:10px;line-height:100px;color:white;cursor:pointer;border-radius:10px}
+    .available{background:green}
+    .booked{background:red;cursor:not-allowed}
+    select,input,button{padding:10px;margin:20px}
+    button{background:blue;color:white;border:none;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h2>Select a Slot</h2>
+  <div id="slots"></div>
+  
+  <h3>Select Duration</h3>
+  <select id="time">
+    <option value="2-4">2-4 hours</option>
+    <option value="5-8">5-8 hours</option>
+    <option value="12">12 hours</option>
+    <option value="24">24 hours</option>
+  </select>
+  <br>
+  <h3>Or enter custom hours:</h3>
+  <input type="number" id="customTime" placeholder="Enter hours" min="1">
+  
+  <h3>Price: ₹5 per hour</h3>
+  <button onclick="confirmSlot()">Confirm</button>
+
+  <script>
+    let slotsDiv = document.getElementById("slots");
+    let selectedSlot = null;
+
+    // Create 10 slots (every 3rd booked)
+    for(let i=1;i<=10;i++){
+      let div = document.createElement("div");
+      div.className = "slot " + (i%3==0?"booked":"available");
+      div.innerText = "Slot "+i;
+      div.onclick = function(){
+        if(div.classList.contains("available")){
+          selectedSlot = i;
+          alert("Slot "+i+" selected");
+        }
+      };
+      slotsDiv.appendChild(div);
+    }
+
+    function confirmSlot(){
+      if(!selectedSlot){ alert("Select a slot!"); return; }
+
+      // Check if user entered custom time
+      let custom = document.getElementById("customTime").value;
+      let time = custom ? custom : document.getElementById("time").value;
+
+      let hours;
+      if(custom){
+        hours = parseInt(custom);
+      } else {
+        hours = time=="2-4"?3:time=="5-8"?7:time=="12"?12:24;
+      }
+
+      let price = hours * 5;
+
+      localStorage.setItem("slot", selectedSlot);
+      localStorage.setItem("time", hours);
+      localStorage.setItem("price", price);
+
+      window.location.href = "payment.html";
+    }
+  </script>
+</body>
+</html>

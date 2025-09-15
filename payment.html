@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment</title>
+  <style>
+    body{text-align:center;font-family:Arial}
+    button{display:block;width:200px;margin:20px auto;padding:15px;font-size:16px;background:#007bff;color:white;border:none;border-radius:8px;cursor:pointer;}
+    button:hover{background:#0056b3;}
+    #paymentDetails{margin-top:20px;}
+    input{padding:10px;width:250px;margin:10px;}
+    #submitPayment{background:green;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;}
+  </style>
+</head>
+<body>
+  <h2>Select Payment Method</h2>
+  <button onclick="selectPayment('UPI')">UPI</button>
+  <button onclick="selectPayment('Bank Account')">Bank Account</button>
+  <button onclick="selectPayment('Credit Card')">Credit Card</button>
+  <button onclick="selectPayment('Debit Card')">Debit Card</button>
+
+  <div id="paymentDetails" style="display:none;">
+    <h3 id="methodTitle"></h3>
+    <div id="inputsContainer"></div>
+    <button id="submitPayment" onclick="submitPayment()">Pay</button>
+  </div>
+
+  <script>
+    function selectPayment(method){
+      localStorage.setItem("payment", method);
+      document.getElementById("paymentDetails").style.display = "block";
+      document.getElementById("methodTitle").innerText = "Enter your " + method + " details:";
+      
+      let container = document.getElementById("inputsContainer");
+      container.innerHTML = ""; // clear previous inputs
+
+      if(method === "UPI"){
+        let input = document.createElement("input");
+        input.type = "text"; input.id = "paymentInput"; input.placeholder = "Enter UPI ID";
+        container.appendChild(input);
+      }
+      else if(method === "Bank Account"){
+        let input = document.createElement("input");
+        input.type = "text"; input.id = "paymentInput"; input.placeholder = "Enter Bank Account No.";
+        container.appendChild(input);
+      }
+      else if(method === "Credit Card" || method === "Debit Card"){
+        let cardNumber = document.createElement("input");
+        cardNumber.type = "text"; cardNumber.id = "cardNumber"; cardNumber.placeholder = "Card Number";
+        let cardName = document.createElement("input");
+        cardName.type = "text"; cardName.id = "cardName"; cardName.placeholder = "Name on Card";
+        let expiryMonth = document.createElement("input");
+        expiryMonth.type = "text"; expiryMonth.id = "expiryMonth"; expiryMonth.placeholder = "Expiry Month (MM)";
+        let expiryYear = document.createElement("input");
+        expiryYear.type = "text"; expiryYear.id = "expiryYear"; expiryYear.placeholder = "Expiry Year (YY)";
+        let cvv = document.createElement("input");
+        cvv.type = "text"; cvv.id = "cvv"; cvv.placeholder = "CVV";
+
+        container.appendChild(cardNumber);
+        container.appendChild(cardName);
+        container.appendChild(expiryMonth);
+        container.appendChild(expiryYear);
+        container.appendChild(cvv);
+      }
+    }
+
+    function submitPayment(){
+      let method = localStorage.getItem("payment");
+      if(method === "UPI" || method === "Bank Account"){
+        let inputVal = document.getElementById("paymentInput").value;
+        if(!inputVal){ alert("Please enter details!"); return; }
+        localStorage.setItem("paymentDetails", inputVal);
+      }
+      else if(method === "Credit Card" || method === "Debit Card"){
+        let cardNumber = document.getElementById("cardNumber").value;
+        let cardName = document.getElementById("cardName").value;
+        let month = document.getElementById("expiryMonth").value;
+        let year = document.getElementById("expiryYear").value;
+        let cvv = document.getElementById("cvv").value;
+
+        if(!cardNumber || !cardName || !month || !year || !cvv){
+          alert("Please fill all card details!"); return;
+        }
+
+        let cardDetails = `Card No: ${cardNumber}, Name: ${cardName}, Expiry: ${month}/${year}, CVV: ${cvv}`;
+        localStorage.setItem("paymentDetails", cardDetails);
+      }
+
+      window.location.href = "receipt.html";
+    }
+  </script>
+</body>
+</html>

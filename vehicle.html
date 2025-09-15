@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Vehicle</title>
+  <style>
+    body{text-align:center;font-family:Arial;}
+    button{padding:15px 25px;margin:10px;background:#007bff;color:white;border:none;border-radius:8px;cursor:pointer;}
+    button:hover{background:#0056b3;}
+    input{padding:10px;width:250px;margin:10px;}
+  </style>
+</head>
+<body>
+  <h2>Select Your Vehicle Type</h2>
+
+  <!-- Predefined Vehicle Options -->
+  <button onclick="selectVehicle('Bike')">Bike</button>
+  <button onclick="selectVehicle('Scooty')">Scooty</button>
+  <button onclick="selectVehicle('Car')">Car</button>
+  <button onclick="selectVehicle('Truck')">Truck</button>
+
+  <h3>Or enter manually:</h3>
+  <input type="text" id="manualVehicle" placeholder="Enter vehicle type">
+  <br>
+  <button onclick="manualVehicle()">Submit</button>
+
+  <script>
+    function selectVehicle(type){
+      localStorage.setItem("vehicleType", type);
+      window.location.href="slots.html";
+    }
+
+    function manualVehicle(){
+      let manual = document.getElementById("manualVehicle").value;
+      if(!manual){ alert("Please enter your vehicle type"); return; }
+      localStorage.setItem("vehicleType", manual);
+      window.location.href="slots.html";
+    }
+  </script>
+</body>
+</html>

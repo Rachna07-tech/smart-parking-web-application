@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Location & Nearby Parking</title>
+  <style>
+    body{text-align:center;font-family:Arial;}
+    #map{height:400px;width:100%;margin:20px 0;}
+    input,button,select{padding:10px;margin:10px;width:250px;}
+    button{background:green;color:white;border:none;cursor:pointer;}
+    .platforms{margin-top:20px;}
+    .platform-btn{padding:15px 25px;margin:10px;background:#007bff;color:white;border:none;border-radius:8px;cursor:pointer;}
+    .platform-btn:hover{background:#0056b3;}
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+  <h2>Select Your Location</h2>
+  <button onclick="getLocation()">Use My Location</button><br>
+  <input type="text" id="manualLocation" placeholder="Or enter location manually">
+  <button onclick="saveLocation()">Next</button>
+
+  <div id="map"></div>
+
+  <div class="platforms" id="platforms" style="display:none;">
+    <h3>Nearby Parking Platforms</h3>
+    <div id="platformBtns"></div>
+  </div>
+
+  <script>
+    let map=L.map('map').setView([20.5937,78.9629],5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'OSM'}).addTo(map);
+
+    let nearbyParkings = [
+      {name:"City Center Parking", lat:20.5937, lon:78.9629},
+      {name:"Mall Parking Lot", lat:20.5950, lon:78.9650},
+      {name:"Hotel Parking Area", lat:20.5900, lon:78.9600},
+      {name:"Restaurant Parking", lat:20.5920, lon:78.9580}
+    ];
+
+    function getLocation(){
+      if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(p=>{
+          let lat=p.coords.latitude, lon=p.coords.longitude;
+          L.marker([lat,lon]).addTo(map).bindPopup("You are here!").openPopup();
+          map.setView([lat,lon],15);
+          localStorage.setItem("location",lat+","+lon);
+        })
+      }
+    }
+
+    function saveLocation(){
+      let manual=document.getElementById("manualLocation").value;
+      if(manual) localStorage.setItem("location",manual);
+
+      // Show nearby parking platforms
+      let container=document.getElementById("platformBtns");
+      container.innerHTML="";
+      nearbyParkings.forEach(p=>{
+        let btn=document.createElement("button");
+        btn.className="platform-btn";
+        btn.innerText=p.name;
+        btn.onclick=function(){
+          localStorage.setItem("platform",p.name);
+          window.location.href="vehicle.html";
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById("platforms").style.display="block";
+    }
+  </script>
+</body>
+</html>

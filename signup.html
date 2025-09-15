@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create New Account</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin: 50px; }
+    .box { width: 350px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+    input, select, button { width: 90%; padding: 10px; margin: 10px 0; }
+    button { background: green; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Create New Account</h2>
+  <div class="box">
+    <input type="text" id="fname" placeholder="First Name">
+    <input type="text" id="lname" placeholder="Last Name">
+    <input type="email" id="email" placeholder="Email ID">
+    <input type="password" id="password" placeholder="Password">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="text" id="vehicle" placeholder="Vehicle No.">
+    <select id="gender">
+      <option value="">Select Gender</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+    <input type="text" id="state" placeholder="State">
+    <button onclick="signup()">Submit</button>
+  </div>
+
+  <script>
+    function signup() {
+      let fname=document.getElementById("fname").value;
+      let lname=document.getElementById("lname").value;
+      let email=document.getElementById("email").value;
+      let pass=document.getElementById("password").value;
+      let phone=document.getElementById("phone").value;
+      let vehicle=document.getElementById("vehicle").value;
+      let gender=document.getElementById("gender").value;
+      let state=document.getElementById("state").value;
+
+      if(!fname||!lname||!email||!pass||!phone||!vehicle||!gender||!state){
+        alert("Please fill all fields!"); return;
+      }
+
+      localStorage.setItem("fname",fname);
+      localStorage.setItem("lname",lname);
+      localStorage.setItem("email",email);
+      localStorage.setItem("password",pass);
+      localStorage.setItem("phone",phone);
+      localStorage.setItem("vehicle",vehicle);
+      localStorage.setItem("gender",gender);
+      localStorage.setItem("state",state);
+
+      alert("Account Created! Please Login");
+      window.location.href="login.html";
+    }
+  </script>
+</body>
+</html>

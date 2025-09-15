@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Receipt</title>
+  <style>
+    body{text-align:center;font-family:Arial}
+    .box{border:1px solid #ccc;padding:20px;margin:50px auto;width:400px;border-radius:10px}
+    h2{color:green}
+    button{padding:10px 20px;margin-top:20px;background:red;color:white;border:none;border-radius:5px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Booking Confirmed!</h2>
+    <p><b>Name:</b> <span id="name"></span></p>
+    <p><b>Location:</b> <span id="loc"></span></p>
+    <p><b>Platform:</b> <span id="platform"></span></p>
+    <p><b>Vehicle:</b> <span id="veh"></span></p>
+    <p><b>Slot:</b> <span id="slot"></span></p>
+    <p><b>Duration:</b> <span id="time"></span> hours</p>
+    <p><b>Total Price:</b> ₹<span id="price"></span></p>
+    <p><b>Payment Method:</b> <span id="pay"></span></p>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    // Display user info and booking details
+    let fname = localStorage.getItem("fname");
+    let lname = localStorage.getItem("lname");
+    document.getElementById("name").innerText = fname + " " + lname;
+
+    document.getElementById("loc").innerText = localStorage.getItem("location");
+    document.getElementById("platform").innerText = localStorage.getItem("platform");
+    document.getElementById("veh").innerText = localStorage.getItem("vehicleType");
+    document.getElementById("slot").innerText = localStorage.getItem("slot");
+    document.getElementById("time").innerText = localStorage.getItem("time");
+    document.getElementById("price").innerText = localStorage.getItem("price");
+    document.getElementById("pay").innerText = localStorage.getItem("payment");
+
+    // Logout function
+    function logout() {
+      if(confirm("Are you sure you want to logout?")) {
+        localStorage.clear();
+        window.location.href = "login.html";
+      }
+    }
+  </script>
+</body>
+</html>
